@@ -26,9 +26,10 @@ env/
 htmlcov/
 .tox/
 
-# Data (keep .gitkeep)
+# Data (keep .gitkeep and the initial NegRisk snapshot)
 data/*
 !data/.gitkeep
+!data/negrisk_markets.csv
 
 # Notebooks
 .ipynb_checkpoints/
