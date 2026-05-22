@@ -73,14 +73,27 @@ ORDER BY ts DESC LIMIT 20;
 SELECT market_id, question, n_conditions, last_seen_at FROM markets;
 ```
 
+**Week 3 add-on — Local Streamlit UI:**
+```bash
+streamlit run scripts/ui.py             # uses data/polymarket.db by default
+streamlit run scripts/ui.py -- --db /path/to/other.db
+```
+
+Two tabs:
+- **Dashboard** — summary metrics, recent opportunities table, Σask histogram, top-markets bar chart.
+- **Live** — latest snapshot per market, highlighted green when Σask < 1.00, 5-second auto-refresh (toggle to pause), per-market history scatter.
+
+The UI is read-only: it opens the DB via a `file:…?mode=ro` URI and never writes.
+
 ### Running tests
 
 ```bash
 pytest tests/
 ```
 
-The unit tests in `tests/test_detector.py` cover `compute_edge` and `depth_at_or_below`
-with hand-built fixtures — no network calls required.
+Tests in `tests/test_detector.py` cover `compute_edge` and `depth_at_or_below`.
+Tests in `tests/test_ui_queries.py` cover all query functions using an in-memory SQLite
+fixture — no network calls, no Streamlit context required.
 
 ## Branch policy
 
