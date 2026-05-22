@@ -1,6 +1,6 @@
 # Polymarket Arbitrage Bot
 
-A paper-execution arbitrage detector for prediction markets on Polymarket, built by Aaro and Nikke. The system replicates methodology from recent academic literature (Saguillo et al. 2025, Cheng/Yang/Zou 2026) to identify and log pricing inefficiencies across correlated market conditions — initially focusing on NegRisk (multi-condition) markets where the sum of implied probabilities systematically deviates from 1.
+A paper-execution arbitrage detector for prediction markets on Polymarket, built by Aaro. The system replicates methodology from recent academic literature (Saguillo et al. 2025, Cheng/Yang/Zou 2026) to identify and log pricing inefficiencies across correlated market conditions — initially focusing on NegRisk (multi-condition) markets where the sum of implied probabilities systematically deviates from 1.
 
 ## Stack
 
