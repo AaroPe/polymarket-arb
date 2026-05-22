@@ -35,6 +35,53 @@ python scripts/list_negrisk.py
 ```
 Pages through up to 500 active markets, filters to NegRisk candidates, prints a summary table, and saves `data/negrisk_markets.csv`.
 
+**Week 3 — Intra-market detector:**
+```bash
+python scripts/poll_loop.py [--interval 30] [--fee-buffer 0.02] \
+                             [--max-markets 50] [--db data/polymarket.db]
+```
+
+On each tick the loop:
+1. Fetches the live NegRisk market universe from the Gamma API.
+2. For each event, fetches the CLOB order book for every YES token.
+3. Computes `edge = 1.00 − Σ(best_ask) − fee_buffer`.
+4. Writes every snapshot to SQLite (`snapshots` table).
+5. If `edge > 0`, also writes to the `opportunities` table.
+6. Prints one summary line per market to stdout.
+
+Shut down gracefully with **Ctrl-C** — in-progress writes are flushed before exit.
+
+`FEE_BUFFER` can also be set in `.env` (default `0.02`).
+
+### Querying the database
+
+```bash
+sqlite3 data/polymarket.db
+
+-- most recent opportunities
+SELECT ts, market_id, round(sum_best_ask,4) AS sigma_ask,
+       round(edge,4) AS edge, min_depth_shares
+FROM opportunities
+ORDER BY ts DESC LIMIT 10;
+
+-- snapshots for a specific market
+SELECT ts, round(sum_best_ask,4) FROM snapshots
+WHERE market_id = '<event_id>'
+ORDER BY ts DESC LIMIT 20;
+
+-- all tracked markets
+SELECT market_id, question, n_conditions, last_seen_at FROM markets;
+```
+
+### Running tests
+
+```bash
+pytest tests/
+```
+
+The unit tests in `tests/test_detector.py` cover `compute_edge` and `depth_at_or_below`
+with hand-built fixtures — no network calls required.
+
 ## Branch policy
 
 - `main` is protected — no direct pushes.
